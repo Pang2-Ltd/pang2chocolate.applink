@@ -2,34 +2,55 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>팽이초콜릿</title>
-  
-  <!-- Open Graph 메타 태그 -->
+
+  <!-- 미리보기 카드(카카오톡·문자·SNS)는 이 og:* 만 읽는다. 사진·주소는 절대 주소(https)여야 뜬다. -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pang2-ltd.github.io/pang2chocolate.applink/" />
   <meta property="og:title" content="팽이월드" />
   <meta property="og:description" content="같이 돌리야 재밌다" />
-  
-  <!-- 메인이미지 mainimage.png 경로 적용 -->
   <meta property="og:image" content="https://pang2-ltd.github.io/pang2chocolate.applink/mainimage.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  
-  <script>
-    (function() {
-      var ua = navigator.userAgent || navigator.vendor || window.opera;
-      var packageName = "com.pang2chocolate.pang2chocolate";
+  <meta property="og:image:alt" content="팽이월드" />
+  <meta property="og:site_name" content="팽이월드" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="팽이월드" />
+  <meta name="twitter:description" content="같이 돌리야 재밌다" />
+  <meta name="twitter:image" content="https://pang2-ltd.github.io/pang2chocolate.applink/mainimage.png" />
 
-        try {
-          window.location.href = intentUrl;
-        } catch (e) {
-          window.location.href = webUrl;
-        }
-      } 
-      // 3. PC 환경
-      else {
-        window.location.href = "https://app.pang2.kr/";
+  <!--
+    앱 링크 착지 페이지. 원래 스크립트는 if 없이 else 가 붙어 있어 문법 오류였고,
+    intentUrl·webUrl 변수도 정의되지 않아 스크립트 전체가 실행되지 않았다(휴대폰에서 빈 화면).
+    지금은 설치된 앱을 열려고 시도하고, 없으면 각 스토어로, PC 는 공식 홈페이지로 보낸다.
+    웹 주소 app.pang2.kr 은 iOS 유니버설 링크·Android 앱 링크(assetlinks.json)가 걸려 있어
+    앱이 설치돼 있으면 그대로 앱이 열린다.
+  -->
+  <script>
+    (function () {
+      var ua = navigator.userAgent || navigator.vendor || window.opera;
+      var webUrl = "https://app.pang2.kr/";
+      var playUrl = "https://play.google.com/store/apps/details?id=com.pang2chocolate.pang2chocolate";
+      var appStoreUrl = "https://apps.apple.com/kr/app/id6801701370";
+
+      if (/android/i.test(ua)) {
+        // 설치돼 있으면 앱, 아니면 Play 스토어로 (브라우저 대체 주소)
+        window.location.replace(
+          "intent://app.pang2.kr/#Intent;scheme=https;package=com.pang2chocolate.pang2chocolate;" +
+          "S.browser_fallback_url=" + encodeURIComponent(playUrl) + ";end"
+        );
+      } else if (/iphone|ipad|ipod/i.test(ua)) {
+        window.location.replace(webUrl);   // 유니버설 링크: 앱이 있으면 앱, 없으면 웹
+      } else {
+        window.location.replace(webUrl);   // PC: 공식 홈페이지
       }
+    })();
   </script>
+</head>
+<body>
+  <!-- 스크립트가 막힌 환경에서도 갈 곳은 하나다. -->
+  <p><a href="https://app.pang2.kr/">팽이초콜릿 열기</a></p>
 </body>
 </html>
